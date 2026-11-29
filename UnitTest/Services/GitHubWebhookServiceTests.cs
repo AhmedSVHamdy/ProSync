@@ -1,6 +1,7 @@
-﻿using Core.Domain.Entities;
+﻿using Core.Application.ServiceContracts;
+using Core.Domain.Entities;
+using Core.Domain.Enums;
 using Core.Domain.RepositoryContracts;
-using Core.ServiceContracts;
 using Core.Services;
 using FluentAssertions;
 using Moq;
@@ -39,7 +40,7 @@ namespace UnitTest.Services
                 TenantId = Guid.NewGuid(),
                 AssigneeId = Guid.NewGuid(),
                 Title = "تصميم قاعدة البيانات",
-                Status = Core.Enums.TaskStatus.Review,
+                Status = Core.Domain.Enums.TaskStatus.Review,
                 PullRequestUrl = prUrl
             };
 
@@ -57,13 +58,13 @@ namespace UnitTest.Services
 
             await _webhookService.HandlePullRequestEventAsync(payload);
 
-            task.Status.Should().Be(Core.Enums.TaskStatus.Done);
+            task.Status.Should().Be(Core.Domain.Enums.TaskStatus.Done);
 
             _taskItemRepositoryMock.Verify(r => r.UpdateAsync(task), Times.Once);
 
             _notificationServiceMock.Verify(
                 n => n.CreateNotificationAsync(
-                    task.AssigneeId, task.TenantId, Core.Enums.NotificationType.PullRequestMerged,
+                    task.AssigneeId, task.TenantId, NotificationType.PullRequestMerged,
                     It.IsAny<string>(), It.IsAny<string>(), task.Id),
                 Times.Once);
         }
@@ -79,7 +80,7 @@ namespace UnitTest.Services
                 TenantId = Guid.NewGuid(),
                 AssigneeId = Guid.NewGuid(),
                 Title = "تطوير الواجهة",
-                Status = Core.Enums.TaskStatus.Review,
+                Status = Core.Domain.Enums.TaskStatus.Review,
                 PullRequestUrl = prUrl
             };
 
@@ -97,12 +98,12 @@ namespace UnitTest.Services
 
             await _webhookService.HandlePullRequestEventAsync(payload);
 
-            task.Status.Should().Be(Core.Enums.TaskStatus.ToDo);
+            task.Status.Should().Be(Core.Domain.Enums.TaskStatus.ToDo);
             task.PullRequestUrl.Should().BeEmpty();
 
             _notificationServiceMock.Verify(
                 n => n.CreateNotificationAsync(
-                    task.AssigneeId, task.TenantId, Core.Enums.NotificationType.TaskStatusChanged,
+                    task.AssigneeId, task.TenantId, NotificationType.TaskStatusChanged,
                     It.IsAny<string>(), It.IsAny<string>(), task.Id),
                 Times.Once);
         }
@@ -160,7 +161,7 @@ namespace UnitTest.Services
                 TenantId = Guid.NewGuid(),
                 AssigneeId = Guid.NewGuid(),
                 Title = "دمج Redis Cache",
-                Status = Core.Enums.TaskStatus.Review,
+                Status = Core.Domain.Enums.TaskStatus.Review,
                 PullRequestUrl = prUrl
             };
 
@@ -181,11 +182,11 @@ namespace UnitTest.Services
             await _webhookService.HandlePullRequestReviewEventAsync(payload);
 
             // فاكر الفرق المهم؟ الحالة تفضل Review، مش بترجع ToDo زي الرفض النهائي
-            task.Status.Should().Be(Core.Enums.TaskStatus.Review);
+            task.Status.Should().Be(Core.Domain.Enums.TaskStatus.Review);
 
             _notificationServiceMock.Verify(
                 n => n.CreateNotificationAsync(
-                    task.AssigneeId, task.TenantId, Core.Enums.NotificationType.TaskStatusChanged,
+                    task.AssigneeId, task.TenantId, NotificationType.TaskStatusChanged,
                     It.IsAny<string>(), It.Is<string>(msg => msg.Contains("محتاج إضافة Null Check هنا")), task.Id),
                 Times.Once);
 
@@ -212,7 +213,7 @@ namespace UnitTest.Services
             _taskItemRepositoryMock.Verify(r => r.GetByPullRequestUrlAsync(It.IsAny<string>()), Times.Never);
             _notificationServiceMock.Verify(
                 n => n.CreateNotificationAsync(
-                    It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<Core.Enums.NotificationType>(),
+                    It.IsAny<Guid>(), It.IsAny<Guid>(), It.IsAny<NotificationType>(),
                     It.IsAny<string>(), It.IsAny<string>(), It.IsAny<Guid>()),
                 Times.Never);
         }

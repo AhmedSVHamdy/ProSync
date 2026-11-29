@@ -1,5 +1,5 @@
-﻿using Core.DTO.Authentication;
-using Core.ServiceContracts;
+﻿using Core.Application.DTO.Authentication;
+using Core.Application.ServiceContracts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;

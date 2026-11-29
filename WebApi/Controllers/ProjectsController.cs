@@ -1,9 +1,7 @@
-﻿using Core.Domain.Features.Projects.Commands.CreateProject;
-using Core.Domain.Features.Projects.Commands.DeleteProject;
-using Core.Domain.Features.Projects.Commands.UpdateProject;
-using Core.Domain.Features.Projects.Queries.GetAllProjects;
-using Core.Domain.Features.Projects.Queries.GetProjectById;
-using Core.Domain.Features.Projects.Queries.GetProjects;
+﻿using Core.Application.Features.Projects.Commands.CreateProject;
+using Core.Application.Features.Projects.Commands.DeleteProject;
+using Core.Application.Features.Projects.Commands.UpdateProject;
+using Core.Application.Features.Projects.Queries.GetProjects;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

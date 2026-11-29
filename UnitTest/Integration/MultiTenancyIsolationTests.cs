@@ -1,6 +1,6 @@
-﻿using Core.Domain.Entities;
-using Core.Domain.Features.Projects.Commands.MultiTenancy;
-using Core.Enums;
+﻿using Core.Application.Features.Projects.Commands.MultiTenancy;
+using Core.Domain.Entities;
+using Core.Domain.Enums;
 using FluentAssertions;
 using Microsoft.EntityFrameworkCore;
 using System;

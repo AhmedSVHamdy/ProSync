@@ -1,5 +1,5 @@
-﻿using Core.Domain.Features.Projects.Commands.AiTasks.ConfirmBreakdown;
-using Core.Domain.Features.Projects.Commands.AiTasks.PreviewBreakdown;
+﻿using Core.Application.Features.Projects.Commands.AiTasks.ConfirmBreakdown;
+using Core.Application.Features.Projects.Commands.AiTasks.PreviewBreakdown;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

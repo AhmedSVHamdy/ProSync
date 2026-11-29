@@ -1,5 +1,5 @@
-﻿using Core.Domain.Features.Projects.Commands.UpdateSubscription;
-using Core.Domain.Features.Projects.Queries.GetSubscriptions;
+﻿using Core.Application.Features.Projects.Commands.UpdateSubscription;
+using Core.Application.Features.Projects.Queries.GetSubscriptions;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

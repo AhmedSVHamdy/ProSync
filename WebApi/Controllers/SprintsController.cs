@@ -1,6 +1,6 @@
-﻿using Core.Domain.Features.Projects.Commands.CloseSprint;
+﻿using Core.Application.Features.Projects.Commands.CloseSprint;
+using Core.Application.Features.Projects.Queries.GetSprints;
 using Core.Domain.Features.Projects.Commands.Create_Sprint;
-using Core.Domain.Features.Projects.Queries.GetProjectById;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

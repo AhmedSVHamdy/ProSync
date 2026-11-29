@@ -1,5 +1,5 @@
-﻿using Core.DTO;
-using Core.ServiceContracts;
+﻿using Core.Application.DTO;
+using Core.Application.ServiceContracts;
 using Microsoft.AspNetCore.SignalR;
 using System;
 using System.Collections.Generic;

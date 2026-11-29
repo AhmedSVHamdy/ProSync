@@ -1,4 +1,4 @@
-﻿using Core.Domain.Features.Projects.Commands.MultiTenancy;
+﻿using Core.Application.Features.Projects.Commands.MultiTenancy;
 using Core.Domain.RepositoryContracts;
 using System;
 using System.Collections.Generic;

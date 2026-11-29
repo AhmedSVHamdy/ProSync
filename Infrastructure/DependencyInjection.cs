@@ -1,5 +1,6 @@
-﻿using Core.Domain.RepositoryContracts;
-using Core.ServiceContracts;
+﻿using Core.Application.ServiceContracts;
+using Core.Domain.RepositoryContracts;
+using Core.ServiceContracts.Core.Application.Contracts.Services;
 using Core.Services;
 using Hangfire;
 using Infrastructure.ApplicationDbContext;
@@ -62,7 +63,23 @@ namespace Infrastructure
             services.AddScoped<ITaskNotifier, SignalRTaskNotifier>();
             services.AddScoped<ISubscriptionRepository, SubscriptionRepository>();
             services.AddSignalR();
-
+            services.AddScoped<IEmailService, EmailService>();
+            services.AddScoped<IOtpService, OtpService>();
+            services.AddScoped<IPasswordHasher, PasswordHasher>();
+            services.AddScoped<ITokenService, TokenService>();
+            services.AddScoped<IGoogleAuthValidator, GoogleAuthValidator>();
+            services.AddScoped<IAdminUserService, AdminUserService>();
+            services.AddScoped<IAuthService, AuthService>();
+            services.AddScoped<ITokenIssuerService, TokenIssuerService>();
+            services.AddScoped<ITokenService, TokenService>();
+            services.AddScoped<IInvitationService, InvitationService>();
+            services.AddScoped<ITokenIssuerService, TokenIssuerService>();
+            services.AddScoped<ICacheService, RedisCacheService>();
+            services.AddScoped<ISubscriptionService, SubscriptionService>();
+            services.AddScoped<INotificationService, NotificationService>();
+            services.AddScoped<ISlaEscalationService, SlaEscalationService>();
+            services.AddScoped<IGitHubWebhookService, GitHubWebhookService>();
+            services.AddScoped<IBackgroundJobService, HangfireBackgroundJobService>();
             return services;
         }
        

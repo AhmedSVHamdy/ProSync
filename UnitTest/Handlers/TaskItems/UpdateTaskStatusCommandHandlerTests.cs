@@ -1,8 +1,8 @@
-﻿using Core.Domain.Entities;
-using Core.Domain.Features.Projects.Commands.UpdateTaskStatus;
+﻿using Core.Application.Features.Projects.Commands.UpdateTaskStatus;
+using Core.Application.ServiceContracts;
+using Core.Domain.Entities;
+using Core.Domain.Enums;
 using Core.Domain.RepositoryContracts;
-using Core.Enums;
-using Core.ServiceContracts;
 using FluentAssertions;
 using Moq;
 using System;
@@ -43,14 +43,14 @@ namespace UnitTest.Handlers.TaskItems
                 Id = Guid.NewGuid(),
                 AssigneeId = userId,
                 Assignee = new User { Id = userId, Name = "أحمد" },
-                Status = Core.Enums.TaskStatus.ToDo,
+                Status = Core.Domain.Enums.TaskStatus.ToDo,
                 SprintId = null
             };
 
             var command = new UpdateTaskStatusCommand
             {
                 Id = task.Id,
-                NewStatus = Core.Enums.TaskStatus.InProgress,
+                NewStatus = Core.Domain.Enums.TaskStatus.InProgress,
                 CurrentUserId = userId,
                 CurrentUserRole = UserRole.Member.ToString()
             };
@@ -59,7 +59,7 @@ namespace UnitTest.Handlers.TaskItems
 
             var result = await _handler.Handle(command, CancellationToken.None);
 
-            result.Status.Should().Be(Core.Enums.TaskStatus.InProgress);
+            result.Status.Should().Be(Core.Domain.Enums.TaskStatus.InProgress);
             _taskItemRepositoryMock.Verify(r => r.UpdateAsync(task), Times.Once);
         }
 
@@ -75,13 +75,13 @@ namespace UnitTest.Handlers.TaskItems
                 Id = Guid.NewGuid(),
                 AssigneeId = assigneeId,
                 Assignee = new User { Id = assigneeId, Name = "أحمد" },
-                Status = Core.Enums.TaskStatus.ToDo
+                Status = Core.Domain.Enums.TaskStatus.ToDo
             };
 
             var command = new UpdateTaskStatusCommand
             {
                 Id = task.Id,
-                NewStatus = Core.Enums.TaskStatus.InProgress,
+                NewStatus = Core.Domain.Enums.TaskStatus.InProgress,
                 CurrentUserId = otherMemberId,   // موظف تاني، مش صاحب التاسك
                 CurrentUserRole = UserRole.Member.ToString()
             };
@@ -108,13 +108,13 @@ namespace UnitTest.Handlers.TaskItems
                 Id = Guid.NewGuid(),
                 AssigneeId = assigneeId,
                 Assignee = new User { Id = assigneeId, Name = "أحمد" },
-                Status = Core.Enums.TaskStatus.ToDo
+                Status = Core.Domain.Enums.TaskStatus.ToDo
             };
 
             var command = new UpdateTaskStatusCommand
             {
                 Id = task.Id,
-                NewStatus = Core.Enums.TaskStatus.Done,
+                NewStatus = Core.Domain.Enums.TaskStatus.Done,
                 CurrentUserId = adminId,
                 CurrentUserRole = UserRole.Admin.ToString()
             };
@@ -123,7 +123,7 @@ namespace UnitTest.Handlers.TaskItems
 
             var result = await _handler.Handle(command, CancellationToken.None);
 
-            result.Status.Should().Be(Core.Enums.TaskStatus.Done);
+            result.Status.Should().Be(Core.Domain.Enums.TaskStatus.Done);
         }
 
         [Fact]
@@ -138,7 +138,7 @@ namespace UnitTest.Handlers.TaskItems
                 Id = Guid.NewGuid(),
                 AssigneeId = userId,
                 Assignee = new User { Id = userId, Name = "أحمد" },
-                Status = Core.Enums.TaskStatus.InProgress,
+                Status = Core.Domain.Enums.TaskStatus.InProgress,
                 SprintId = sprintId
             };
 
@@ -147,7 +147,7 @@ namespace UnitTest.Handlers.TaskItems
             var command = new UpdateTaskStatusCommand
             {
                 Id = task.Id,
-                NewStatus = Core.Enums.TaskStatus.Done,
+                NewStatus = Core.Domain.Enums.TaskStatus.Done,
                 CurrentUserId = userId,
                 CurrentUserRole = UserRole.Member.ToString()
             };
@@ -174,7 +174,7 @@ namespace UnitTest.Handlers.TaskItems
                 Id = Guid.NewGuid(),
                 AssigneeId = userId,
                 Assignee = new User { Id = userId, Name = "أحمد" },
-                Status = Core.Enums.TaskStatus.InProgress,
+                Status = Core.Domain.Enums.TaskStatus.InProgress,
                 SprintId = sprintId
             };
 
@@ -183,7 +183,7 @@ namespace UnitTest.Handlers.TaskItems
             var command = new UpdateTaskStatusCommand
             {
                 Id = task.Id,
-                NewStatus = Core.Enums.TaskStatus.Done,
+                NewStatus = Core.Domain.Enums.TaskStatus.Done,
                 CurrentUserId = userId,
                 CurrentUserRole = UserRole.Member.ToString()
             };
@@ -193,7 +193,7 @@ namespace UnitTest.Handlers.TaskItems
 
             var result = await _handler.Handle(command, CancellationToken.None);
 
-            result.Status.Should().Be(Core.Enums.TaskStatus.Done);
+            result.Status.Should().Be(Core.Domain.Enums.TaskStatus.Done);
             _taskItemRepositoryMock.Verify(r => r.UpdateAsync(task), Times.Once);
         }
     }
