@@ -1,6 +1,6 @@
 ﻿using Core.Domain.Entities;
+using Core.Domain.Enums;
 using Core.Domain.RepositoryContracts;
-using Core.Enums;
 using Infrastructure.ApplicationDbContext;
 using Microsoft.EntityFrameworkCore;
 using System;

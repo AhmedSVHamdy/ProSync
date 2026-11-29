@@ -1,7 +1,7 @@
-﻿using Core.Domain.Entities;
-using Core.DTO;
-using Core.DTO.Authentication;
-using Core.ServiceContracts;
+﻿using Core.Application.DTO;
+using Core.Application.DTO.Authentication;
+using Core.Application.ServiceContracts;
+using Core.Domain.Entities;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;

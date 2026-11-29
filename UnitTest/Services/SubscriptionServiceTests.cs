@@ -1,7 +1,7 @@
-﻿using Core.Domain.Entities;
+﻿using Core.Application.DTO;
+using Core.Application.ServiceContracts;
+using Core.Domain.Entities;
 using Core.Domain.RepositoryContracts;
-using Core.DTO;
-using Core.ServiceContracts;
 using Core.Services;
 using FluentAssertions;
 using Moq;
