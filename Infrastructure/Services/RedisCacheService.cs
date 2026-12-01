@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
 
-namespace Core.Services
+namespace Infrastructure.Services
 {
     public class RedisCacheService : ICacheService
     {

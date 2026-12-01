@@ -9,7 +9,7 @@ using System.Text;
 using System.Text.Json;
 using System.Threading.Tasks;
 
-namespace Core.Services
+namespace Infrastructure.Services
 {
     public class GeminiTaskBreakdownService : IAiTaskBreakdownService
     {

@@ -1,4 +1,4 @@
-﻿using Application.Features.Invitations.Dto;
+﻿using Application.Features.Invitations.Dtos;
 using AutoMapper;
 using Domain.Invitations;
 using Domain.Users;

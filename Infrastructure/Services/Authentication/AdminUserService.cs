@@ -1,5 +1,5 @@
 ﻿using Application.Features.Admin.ServiceContracts;
-using Application.Features.Authentication.Authentication;
+using Application.Features.Authentication.Dtos;
 using AutoMapper;
 using Domain.Users;
 using System;

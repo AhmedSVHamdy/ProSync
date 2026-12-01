@@ -1,4 +1,4 @@
-﻿using Application.Features.Authentication.Authentication;
+﻿using Application.Features.Authentication.Dtos;
 using Application.Features.Authentication.ServiceContracts;
 using Core.ServiceContracts.Core.Application.Contracts.Services;
 using Domain.Authentication;

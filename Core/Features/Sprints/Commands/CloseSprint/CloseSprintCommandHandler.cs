@@ -1,4 +1,4 @@
-﻿using Application.Features.Sprints.Dto;
+﻿using Application.Features.Sprints.Dtos;
 using Domain.Sprints;
 using Domain.Tasks;
 using MediatR;

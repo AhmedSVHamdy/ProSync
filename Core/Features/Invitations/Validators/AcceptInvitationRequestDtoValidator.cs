@@ -1,4 +1,4 @@
-﻿using Application.Features.Invitations.Dto;
+﻿using Application.Features.Invitations.Dtos;
 using FluentValidation;
 using System;
 using System.Collections.Generic;

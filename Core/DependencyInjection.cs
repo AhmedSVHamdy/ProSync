@@ -9,7 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Core
+namespace Application
 {
     public static class DependencyInjection
     {
