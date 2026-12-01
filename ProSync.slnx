@@ -1,5 +1,5 @@
 <Solution>
-  <Project Path="Core/Application.csproj" />
+  <Project Path="Application/Application.csproj" />
   <Project Path="Domain/Domain.csproj" Id="a0d3014e-20ba-4f5b-b991-695b872bd51e" />
   <Project Path="Infrastructure/Infrastructure.csproj" />
   <Project Path="UnitTest/UnitTest.csproj" />
