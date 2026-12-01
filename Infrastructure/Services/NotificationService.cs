@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace Core.Services
+namespace Infrastructure.Services
 {
     public class NotificationService : INotificationService
     {

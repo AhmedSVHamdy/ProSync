@@ -1,4 +1,4 @@
-﻿using Application.Features.Invitations.Dto;
+﻿using Application.Features.Invitations.Dtos;
 using Application.Features.Invitations.Validators;
 using Domain.Users;
 using FluentValidation.TestHelper;

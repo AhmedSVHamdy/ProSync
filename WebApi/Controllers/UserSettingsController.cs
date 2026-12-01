@@ -1,8 +1,5 @@
 ﻿using Application.Features.UserSettings.Commands.UpdateUserSettings;
-using Application.Features.UserSettings.Dtos;
-
-
-//using Core.Application.DTO;
+using Application.Features.UserSettings.Dto;
 using Domain.Users;
 using Infrastructure.Repositories;
 using Microsoft.AspNetCore.Authorization;

@@ -1,5 +1,5 @@
 ﻿using Application.Common.Interfaces;
-using Application.Features.Authentication.Authentication;
+using Application.Features.Authentication.Dtos;
 using Application.Features.Authentication.ServiceContracts;
 using AutoMapper;
 using Core.ServiceContracts.Core.Application.Contracts.Services;
@@ -14,7 +14,7 @@ using Moq;
 using System.Linq.Expressions;
 using Xunit;
 
-namespace Tests.Services
+namespace UnitTest.Services
 {
     public class AuthServiceTests
     {

@@ -10,7 +10,7 @@ using System.Text;
 using System.Text.Json;
 using TaskStatus = Domain.Tasks.TaskStatus;
 
-namespace Core.Services
+namespace Infrastructure.Services
 {
     public class GitHubWebhookService : IGitHubWebhookService
     {

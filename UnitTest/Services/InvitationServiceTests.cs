@@ -1,23 +1,23 @@
 ﻿using Application.Common.Interfaces;
-using Application.Features.Authentication.Authentication;
+using Application.Features.Authentication.Dtos;
 using Application.Features.Authentication.ServiceContracts;
-using Application.Features.Invitations.Dto;
+using Application.Features.Invitations.Dtos;
 using Application.Features.Subscriptions.Dtos;
 using Application.Features.Subscriptions.ServiceContracts;
 using AutoMapper;
-using Core.Helpers;
 using Core.ServiceContracts.Core.Application.Contracts.Services;
-using Core.Services;
 using Domain.Invitations;
 using Domain.Tenants;
 using Domain.Users;
 using FluentAssertions;
+using Infrastructure.Helpers;
+using Infrastructure.Services;
 using Microsoft.Extensions.Configuration;
 using Moq;
 using Xunit;
 using static Infrastructure.Services.Authentication.TokenService;
 
-namespace Tests.Services
+namespace UnitTest.Services
 {
     public class InvitationServiceTests
     {

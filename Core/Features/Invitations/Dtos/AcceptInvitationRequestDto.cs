@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.Features.Invitations.Dto
+namespace Application.Features.Invitations.Dtos
 {
     public class AcceptInvitationRequestDto
     {

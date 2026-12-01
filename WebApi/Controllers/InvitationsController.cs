@@ -1,4 +1,4 @@
-﻿using Application.Features.Invitations.Dto;
+﻿using Application.Features.Invitations.Dtos;
 using Application.Features.Invitations.ServiceContracts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

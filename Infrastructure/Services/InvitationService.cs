@@ -1,19 +1,19 @@
 ﻿using Application.Common.Interfaces;
-using Application.Features.Authentication.Authentication;
+using Application.Features.Authentication.Dtos;
 using Application.Features.Authentication.ServiceContracts;
-using Application.Features.Invitations.Dto;
+using Application.Features.Invitations.Dtos;
 using Application.Features.Invitations.ServiceContracts;
 using Application.Features.Subscriptions.ServiceContracts;
-using Core.Helpers;
 using Core.ServiceContracts.Core.Application.Contracts.Services;
 using Domain.Invitations;
 using Domain.Users;
+using Infrastructure.Helpers;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Security.Cryptography;
 using static Infrastructure.Services.Authentication.TokenService;
 
-namespace Core.Services
+namespace Infrastructure.Services
 {
     public class InvitationService : IInvitationService
     {

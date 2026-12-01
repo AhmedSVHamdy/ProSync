@@ -1,4 +1,4 @@
-﻿using Application.Features.Authentication.Authentication;
+﻿using Application.Features.Authentication.Dtos;
 using Application.Features.Authentication.Validators;
 using FluentValidation.TestHelper;
 using System;

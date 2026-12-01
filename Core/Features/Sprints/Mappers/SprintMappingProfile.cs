@@ -1,4 +1,4 @@
-﻿using Application.Features.Sprints.Dto;
+﻿using Application.Features.Sprints.Dtos;
 using AutoMapper;
 using Domain.Sprints;
 using System;

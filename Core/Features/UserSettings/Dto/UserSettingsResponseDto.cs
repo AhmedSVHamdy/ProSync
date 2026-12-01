@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.Features.UserSettings.Dtos
+namespace Application.Features.UserSettings.Dto
 {
     public class UserSettingsResponseDto
     {

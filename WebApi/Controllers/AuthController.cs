@@ -1,4 +1,4 @@
-﻿using Application.Features.Authentication.Authentication;
+﻿using Application.Features.Authentication.Dtos;
 using Application.Features.Authentication.ServiceContracts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

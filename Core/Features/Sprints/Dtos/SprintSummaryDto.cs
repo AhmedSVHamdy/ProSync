@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace Application.Features.Sprints.Dto
+namespace Application.Features.Sprints.Dtos
 {
     public class SprintSummaryDto
     {

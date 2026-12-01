@@ -1,5 +1,5 @@
-﻿using Application.Features.Authentication.Authentication;
-using Application.Features.Invitations.Dto;
+﻿using Application.Features.Authentication.Dtos;
+using Application.Features.Invitations.Dtos;
 using System;
 using System.Collections.Generic;
 using System.Text;

@@ -1,10 +1,10 @@
+using Application;
 using Application.Features.AiTasks.ServiceContracts;
 using Application.Features.Sla.ServiceContracts;
-using Core; // 👈 1. ضيفنا دي عشان يشوف AddCoreServices
-using Core.Services;
 using FluentValidation.AspNetCore;
 using Hangfire;
 using Infrastructure;
+using Infrastructure.Services;
 using Infrastructure.SignalR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
