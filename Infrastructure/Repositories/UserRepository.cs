@@ -1,6 +1,6 @@
-﻿using Core.Domain.Entities;
-using Core.Domain.Enums;
-using Core.Domain.RepositoryContracts;
+﻿using Domain.Subscriptions;
+using Domain.Tenants;
+using Domain.Users;
 using Infrastructure.ApplicationDbContext;
 using Microsoft.EntityFrameworkCore;
 using System;

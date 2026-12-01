@@ -1,14 +1,17 @@
-﻿using Core.Application.DTO;
-using Core.Application.DTO.Authentication;
-using Core.Application.ServiceContracts;
-using Core.Domain.Entities;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Common.Interfaces;
+using Application.Features.Authentication.Authentication;
+using Application.Features.Authentication.ServiceContracts;
+using Application.Features.Invitations.Dto;
+using Application.Features.Invitations.ServiceContracts;
+using Application.Features.Subscriptions.ServiceContracts;
 using Core.Helpers;
 using Core.ServiceContracts.Core.Application.Contracts.Services;
+using Domain.Invitations;
+using Domain.Users;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Security.Cryptography;
-using static Core.Services.TokenService;
+using static Infrastructure.Services.Authentication.TokenService;
 
 namespace Core.Services
 {

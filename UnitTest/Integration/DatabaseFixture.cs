@@ -1,4 +1,5 @@
-﻿using Infrastructure;
+﻿using Domain.Common;
+using Infrastructure;
 using Infrastructure.ApplicationDbContext;
 using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
@@ -6,6 +7,7 @@ using System.Collections.Generic;
 using System.Text;
 using Testcontainers.MsSql;
 using Xunit;
+
 
 namespace UnitTest.Integration
 {
@@ -29,7 +31,7 @@ namespace UnitTest.Integration
                 .UseSqlServer(_sqlContainer.GetConnectionString())
                 .Options;
 
-            var tenantProvider = new TenantProviderRepositories();   // نفس الـ Implementation الحقيقية بتاعتك
+            var tenantProvider = new TenantProviderRepository();   // نفس الـ Implementation الحقيقية بتاعتك
 
             DbContext = new ProSyncContext(options, tenantProvider);
             await DbContext.Database.MigrateAsync();

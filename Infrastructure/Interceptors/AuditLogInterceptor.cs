@@ -1,6 +1,7 @@
-﻿using Core.Application.Features.Projects.Commands.MultiTenancy;
-using Core.Domain.Entities;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Common.MultiTenancy;
+using Domain.Auditing;
+using Domain.Common;
+using Domain.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using System;

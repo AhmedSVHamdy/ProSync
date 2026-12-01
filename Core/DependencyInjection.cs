@@ -1,8 +1,6 @@
-﻿using Core.Application.Features.Projects.Commands.CreateProject;
-using Core.Application.Mappers;
-using Core.Application.ServiceContracts;
-using Core.Application.Validators;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Features.Authentication.Mappers;
+using Application.Features.Authentication.Validators;
+using Application.Features.Projects.Commands.CreateProject;
 using Core.ServiceContracts.Core.Application.Contracts.Services;
 using FluentValidation;
 using Microsoft.Extensions.Configuration;

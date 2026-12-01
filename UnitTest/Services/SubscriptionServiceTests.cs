@@ -1,8 +1,7 @@
-﻿using Core.Application.DTO;
-using Core.Application.ServiceContracts;
-using Core.Domain.Entities;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Common.Interfaces;
+using Application.Features.Subscriptions.Dtos;
 using Core.Services;
+using Domain.Subscriptions;
 using FluentAssertions;
 using Moq;
 using System;

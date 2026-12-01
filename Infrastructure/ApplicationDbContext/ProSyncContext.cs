@@ -1,5 +1,13 @@
-﻿using Core.Domain.Entities;
-using Core.Domain.RepositoryContracts;
+﻿using Domain.Auditing;
+using Domain.Common;
+using Domain.Notifications;
+using Domain.Projects;
+using Domain.Sprints;
+using Domain.Subscriptions;
+using Domain.Tasks;
+using Domain.Tenants;
+using Domain.Users;
+using Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -54,13 +62,6 @@ namespace Infrastructure.ApplicationDbContext
 
             OnModelCreatingPartial(modelBuilder);
         }
-
-
-
-
-
-
-
         public DbSet<User> Users { get; set; } = null!;
         public DbSet<Project> Projects { get; set; } = null!;
         public DbSet<Sprint> Sprints { get; set; } = null!;
@@ -71,8 +72,6 @@ namespace Infrastructure.ApplicationDbContext
         public DbSet<TaskItem> TaskItems { get; set; } = null!;
         public DbSet<AuditLog> AuditLogs { get; set; } = null!;
         
-
-
         partial void OnModelCreatingPartial(ModelBuilder modelBuilder);
     }
     

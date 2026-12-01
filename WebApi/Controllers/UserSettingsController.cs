@@ -1,6 +1,9 @@
-﻿using Core.Application.DTO;
-using Core.Application.Features.Projects.Commands.UpdateUserSettings;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Features.UserSettings.Commands.UpdateUserSettings;
+using Application.Features.UserSettings.Dtos;
+
+
+//using Core.Application.DTO;
+using Domain.Users;
 using Infrastructure.Repositories;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

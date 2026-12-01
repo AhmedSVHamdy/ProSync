@@ -1,5 +1,5 @@
-﻿using Core.Application.DTO;
-using Core.Application.ServiceContracts;
+﻿using Application.Features.AiTasks.Dtos;
+using Application.Features.AiTasks.ServiceContracts;
 using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;

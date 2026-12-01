@@ -1,18 +1,21 @@
-﻿using AutoMapper;
-using Core.Application.DTO;
-using Core.Application.DTO.Authentication;
-using Core.Application.ServiceContracts;
-using Core.Domain.Entities;
-using Core.Domain.Enums;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Common.Interfaces;
+using Application.Features.Authentication.Authentication;
+using Application.Features.Authentication.ServiceContracts;
+using Application.Features.Invitations.Dto;
+using Application.Features.Subscriptions.Dtos;
+using Application.Features.Subscriptions.ServiceContracts;
+using AutoMapper;
 using Core.Helpers;
 using Core.ServiceContracts.Core.Application.Contracts.Services;
 using Core.Services;
+using Domain.Invitations;
+using Domain.Tenants;
+using Domain.Users;
 using FluentAssertions;
 using Microsoft.Extensions.Configuration;
 using Moq;
 using Xunit;
-using static Core.Services.TokenService;
+using static Infrastructure.Services.Authentication.TokenService;
 
 namespace Tests.Services
 {

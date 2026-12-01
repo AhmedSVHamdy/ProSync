@@ -1,5 +1,4 @@
-﻿using Core.Domain.Entities;
-using Core.Domain.RepositoryContracts;
+﻿using Domain.Tenants;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;

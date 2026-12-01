@@ -1,7 +1,7 @@
-﻿using Core.Application.ServiceContracts;
-using Core.Domain.Entities;
-using Core.Domain.Enums;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Common.Interfaces;
+using Application.Features.Notifications.ServiceContracts;
+using Domain.Notifications;
+using Domain.Users;
 using Hangfire;
 using System;
 using System.Collections.Generic;

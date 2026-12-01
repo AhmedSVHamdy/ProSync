@@ -1,6 +1,4 @@
-﻿using Core.Domain.Entities;
-using Core.Domain.Enums;
-using Core.Domain.RepositoryContracts;
+﻿using Domain.Tasks;
 using Infrastructure.ApplicationDbContext;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -45,7 +43,7 @@ namespace Infrastructure.Repositories
                 .AsNoTracking()
                 .Where(t =>
                     t.Priority == TaskPriority.Critical &&
-                    t.Status != Core.Domain.Enums.TaskStatus.Done &&
+                    t.Status != Domain.Tasks.TaskStatus.Done &&
                     t.LastActivityAt < cutoffTime)
                 .ToListAsync();
         }

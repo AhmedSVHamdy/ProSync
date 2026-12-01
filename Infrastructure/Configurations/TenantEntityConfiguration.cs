@@ -1,6 +1,6 @@
-﻿using Core.Application.Features.Projects.Commands.MultiTenancy;
-using Core.Domain.Entities;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Common.MultiTenancy;
+using Domain.Common;
+using Domain.Tenants;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;

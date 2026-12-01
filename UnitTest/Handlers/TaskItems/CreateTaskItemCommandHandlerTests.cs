@@ -1,7 +1,7 @@
-﻿using Core.Application.Features.Projects.Commands.CreateTaskItem;
-using Core.Domain.Entities;
-using Core.Domain.Enums;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Features.Tasks.Commands.CreateTaskItem;
+using Domain.Projects;
+using Domain.Tasks;
+using Domain.Users;
 using FluentAssertions;
 using Moq;
 using System;
@@ -56,7 +56,7 @@ namespace UnitTest.Handlers.TaskItems
 
             result.Should().NotBeNull();
             result.Title.Should().Be(command.Title);
-            result.Status.Should().Be(Core.Domain.Enums.TaskStatus.ToDo);
+            result.Status.Should().Be(Domain.Tasks.TaskStatus.ToDo);
             result.AssigneeName.Should().Be("أحمد");
 
             _taskItemRepositoryMock.Verify(r => r.AddAsync(It.IsAny<TaskItem>()), Times.Once);

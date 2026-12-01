@@ -1,6 +1,5 @@
-﻿using Core.Application.Validators;
-using Core.DTO;
-using Core.DTO.Authentication;
+﻿using Application.Features.Authentication.Authentication;
+using Application.Features.Authentication.Validators;
 using FluentValidation.TestHelper;
 using System;
 using System.Collections.Generic;

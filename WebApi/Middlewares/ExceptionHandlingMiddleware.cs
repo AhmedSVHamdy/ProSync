@@ -1,5 +1,4 @@
-﻿using Core.Application.Features.Projects.Commands.MultiTenancy;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Common.MultiTenancy;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;

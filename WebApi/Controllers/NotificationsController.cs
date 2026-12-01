@@ -1,5 +1,5 @@
-﻿using Core.Domain.RepositoryContracts;
-using Core.ServiceContracts;
+﻿using Core.ServiceContracts;
+using Domain.Notifications;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 

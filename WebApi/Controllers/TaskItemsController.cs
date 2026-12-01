@@ -1,8 +1,13 @@
-﻿using Core.Application.Features.Projects.Commands.BreakdownProjectTasks;
-using Core.Application.Features.Projects.Commands.CreateTaskItem;
-using Core.Application.Features.Projects.Commands.ReassignTask;
-using Core.Application.Features.Projects.Commands.UpdateTaskStatus;
-using Core.Application.Features.Projects.Queries.GetTasks;
+﻿using Application.Features.Tasks.Commands.BreakdownProjectTasks;
+using Application.Features.Tasks.Commands.CreateTaskItem;
+using Application.Features.Tasks.Commands.ReassignTask;
+using Application.Features.Tasks.Commands.UpdateTaskStatus;
+using Application.Features.Tasks.Queries.GetTasks;
+
+
+
+
+//using Core.Application.Features.Projects.Queries.GetTasks;
 using Core.Domain.Features.Projects.Commands.Create_PullRequest;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;

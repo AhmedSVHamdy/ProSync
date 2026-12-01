@@ -1,4 +1,4 @@
-﻿using Core.Application.ServiceContracts;
+﻿using Application.Features.GitHub.ServiceContracts;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Cryptography;
 using System.Text;
