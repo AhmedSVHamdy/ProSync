@@ -1,7 +1,5 @@
-﻿using Core.Application.DTO;
-using Core.Application.DTO.Authentication;
-using Core.Application.ServiceContracts;
-using Core.Domain.Entities;
+﻿using Application.Features.Invitations.Dto;
+using Application.Features.Invitations.ServiceContracts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;

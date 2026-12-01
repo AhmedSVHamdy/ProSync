@@ -1,4 +1,4 @@
-﻿using Core.Application.ServiceContracts;
+﻿using Application.Common.Interfaces;
 using Hangfire;
 using System;
 using System.Collections.Generic;

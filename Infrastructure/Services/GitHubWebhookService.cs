@@ -1,12 +1,14 @@
-﻿using Core.Application.DTO;
-using Core.Application.ServiceContracts;
-using Core.Domain.Entities;
-using Core.Domain.Enums;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Common.Interfaces;
+using Application.Features.GitHub.ServiceContracts;
+using Application.Features.Notifications.ServiceContracts;
+using Application.Features.Tasks.Dto;
+using Domain.Notifications;
+using Domain.Tasks;
 using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.Json;
+using TaskStatus = Domain.Tasks.TaskStatus;
 
 namespace Core.Services
 {
@@ -60,7 +62,7 @@ namespace Core.Services
 
         private async Task MarkTaskAsCompletedAsync(TaskItem task)
         {
-            task.Status = Domain.Enums.TaskStatus.Done;
+            task.Status = TaskStatus.Done;
             task.LastActivityAt = DateTime.UtcNow;
             await _taskItemRepository.UpdateAsync(task);
 
@@ -79,7 +81,7 @@ namespace Core.Services
         private async Task RejectTaskAsync(TaskItem task)
         {
             // فاكر السؤال بتاعك؟ "ترجع للموظف يقوله فيه تعديلات" — ده بالظبط هنا
-            task.Status = Domain.Enums.TaskStatus.ToDo;   // ترجع لأول القايمة، مش Review ولا Done
+            task.Status = TaskStatus.ToDo;   // ترجع لأول القايمة، مش Review ولا Done
             task.PullRequestUrl = string.Empty;   // نفضّي اللينك القديم، عشان يحط واحد جديد بعد التعديل
             task.LastActivityAt = DateTime.UtcNow;
             await _taskItemRepository.UpdateAsync(task);

@@ -1,11 +1,27 @@
-﻿using Core.Application.ServiceContracts;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Common.Interfaces;
+using Application.Features.Admin.ServiceContracts;
+using Application.Features.Authentication.ServiceContracts;
+using Application.Features.GitHub.ServiceContracts;
+using Application.Features.Invitations.ServiceContracts;
+using Application.Features.Notifications.ServiceContracts;
+using Application.Features.Sla.ServiceContracts;
+using Application.Features.Subscriptions.ServiceContracts;
 using Core.ServiceContracts.Core.Application.Contracts.Services;
 using Core.Services;
+using Domain.Authentication;
+using Domain.Common;
+using Domain.Invitations;
+using Domain.Notifications;
+using Domain.Projects;
+using Domain.Sprints;
+using Domain.Subscriptions;
+using Domain.Tasks;
+using Domain.Users;
 using Hangfire;
 using Infrastructure.ApplicationDbContext;
 using Infrastructure.Interceptors;
 using Infrastructure.Repositories;
+using Infrastructure.Services.Authentication;
 using Infrastructure.SignalR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -51,7 +67,7 @@ namespace Infrastructure
 
 
             services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
-            services.AddScoped<ITenantProviderRepository, TenantProviderRepositories>();
+            services.AddScoped<ITenantProviderRepository, TenantProviderRepository>();
             services.AddScoped<IUserRepository, UserRepository>();
             services.AddScoped<IRefreshTokenRepository, RefreshTokenRepository>();
             services.AddScoped<IInvitationRepository, InvitationRepository>();

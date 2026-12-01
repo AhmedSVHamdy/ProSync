@@ -1,6 +1,7 @@
-﻿using Core.Application.DTO;
-using Core.Application.ServiceContracts;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Common.Interfaces;
+using Application.Features.Subscriptions.Dtos;
+using Application.Features.Subscriptions.ServiceContracts;
+using Domain.Subscriptions;
 using System;
 using System.Collections.Generic;
 using System.Text;

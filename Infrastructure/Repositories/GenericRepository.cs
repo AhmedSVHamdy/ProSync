@@ -1,6 +1,5 @@
-﻿using Core.Domain.Entities;
-using Core.Domain.RepositoryContracts;
-using Core.ServiceContracts;
+﻿using Core.ServiceContracts;
+using Domain.Common;
 using Infrastructure.ApplicationDbContext;
 using Microsoft.EntityFrameworkCore;
 using System;

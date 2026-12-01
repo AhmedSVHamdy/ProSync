@@ -1,4 +1,4 @@
-﻿using Core.Application.ServiceContracts;
+﻿using Application.Common.Interfaces;
 using Microsoft.Extensions.Caching.Distributed;
 using System;
 using System.Collections.Generic;

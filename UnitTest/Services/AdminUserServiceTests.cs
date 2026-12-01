@@ -1,10 +1,8 @@
-﻿using AutoMapper;
-using Core.Application.DTO.Authentication;
-using Core.Domain.Entities;
-using Core.Domain.Enums;
-using Core.Domain.RepositoryContracts;
-using Core.Services;
+﻿using Application.Features.Authentication.Authentication;
+using AutoMapper;
+using Domain.Users;
 using FluentAssertions;
+using Infrastructure.Services.Authentication;
 using Moq;
 using Xunit;
 

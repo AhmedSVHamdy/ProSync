@@ -1,8 +1,8 @@
-﻿using Core.Application.ServiceContracts;
-using Core.Domain.Entities;
-using Core.Domain.Enums;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Common.Interfaces;
+using Application.Features.Notifications.ServiceContracts;
 using Core.Services;
+using Domain.Notifications;
+using Domain.Tasks;
 using FluentAssertions;
 using Moq;
 using System;
@@ -40,7 +40,7 @@ namespace UnitTest.Services
                 TenantId = Guid.NewGuid(),
                 AssigneeId = Guid.NewGuid(),
                 Title = "تصميم قاعدة البيانات",
-                Status = Core.Domain.Enums.TaskStatus.Review,
+                Status = Domain.Tasks.TaskStatus.Review,
                 PullRequestUrl = prUrl
             };
 
@@ -58,7 +58,7 @@ namespace UnitTest.Services
 
             await _webhookService.HandlePullRequestEventAsync(payload);
 
-            task.Status.Should().Be(Core.Domain.Enums.TaskStatus.Done);
+            task.Status.Should().Be(Domain.Tasks.TaskStatus.Done);
 
             _taskItemRepositoryMock.Verify(r => r.UpdateAsync(task), Times.Once);
 
@@ -80,7 +80,7 @@ namespace UnitTest.Services
                 TenantId = Guid.NewGuid(),
                 AssigneeId = Guid.NewGuid(),
                 Title = "تطوير الواجهة",
-                Status = Core.Domain.Enums.TaskStatus.Review,
+                Status = Domain.Tasks.TaskStatus.Review,
                 PullRequestUrl = prUrl
             };
 
@@ -98,7 +98,7 @@ namespace UnitTest.Services
 
             await _webhookService.HandlePullRequestEventAsync(payload);
 
-            task.Status.Should().Be(Core.Domain.Enums.TaskStatus.ToDo);
+            task.Status.Should().Be(Domain.Tasks.TaskStatus.ToDo);
             task.PullRequestUrl.Should().BeEmpty();
 
             _notificationServiceMock.Verify(
@@ -161,7 +161,7 @@ namespace UnitTest.Services
                 TenantId = Guid.NewGuid(),
                 AssigneeId = Guid.NewGuid(),
                 Title = "دمج Redis Cache",
-                Status = Core.Domain.Enums.TaskStatus.Review,
+                Status = Domain.Tasks.TaskStatus.Review,
                 PullRequestUrl = prUrl
             };
 
@@ -182,7 +182,7 @@ namespace UnitTest.Services
             await _webhookService.HandlePullRequestReviewEventAsync(payload);
 
             // فاكر الفرق المهم؟ الحالة تفضل Review، مش بترجع ToDo زي الرفض النهائي
-            task.Status.Should().Be(Core.Domain.Enums.TaskStatus.Review);
+            task.Status.Should().Be(Domain.Tasks.TaskStatus.Review);
 
             _notificationServiceMock.Verify(
                 n => n.CreateNotificationAsync(

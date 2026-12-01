@@ -1,6 +1,6 @@
-﻿using Core.Application.DTO;
-using Core.Application.Validators;
-using Core.Domain.Enums;
+﻿using Application.Features.Invitations.Dto;
+using Application.Features.Invitations.Validators;
+using Domain.Users;
 using FluentValidation.TestHelper;
 using System;
 using System.Collections.Generic;

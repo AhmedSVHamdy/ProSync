@@ -1,4 +1,4 @@
-﻿using Core.Application.ServiceContracts;
+﻿using Application.Features.Subscriptions.ServiceContracts;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
 

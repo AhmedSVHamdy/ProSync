@@ -1,6 +1,9 @@
-﻿using Core.Application.ServiceContracts;
-using Core.Domain.Enums;
-using Core.Domain.RepositoryContracts;
+﻿using Application.Common.Interfaces;
+using Application.Features.Notifications.ServiceContracts;
+using Application.Features.Sla.ServiceContracts;
+using Domain.Notifications;
+using Domain.Tasks;
+using Domain.Users;
 using System;
 using System.Collections.Generic;
 using System.Text;

@@ -1,4 +1,4 @@
-﻿using Core.Domain.Entities;
+﻿using Domain.Invitations;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;

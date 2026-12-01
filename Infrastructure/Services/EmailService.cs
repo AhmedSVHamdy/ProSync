@@ -1,4 +1,4 @@
-﻿using Core.Application.ServiceContracts;
+﻿using Application.Common.Interfaces;
 using MailKit.Net.Smtp;
 using MailKit.Security;
 using Microsoft.Extensions.Configuration;

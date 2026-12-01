@@ -1,8 +1,10 @@
-﻿using Core.Application.ServiceContracts;
-using Core.Domain.Entities;
-using Core.Domain.Enums;
+﻿using Application.Common.Interfaces;
+using Application.Features.Notifications.ServiceContracts;
 using Core.Domain.Features.Projects.Commands.Create_PullRequest;
-using Core.Domain.RepositoryContracts;
+using Domain.Notifications;
+using Domain.Projects;
+using Domain.Tasks;
+using Domain.Users;
 using FluentAssertions;
 using Moq;
 using System;
@@ -49,7 +51,7 @@ namespace UnitTest.Handlers.TaskItems
                 ProjectId = Guid.NewGuid(),
                 AssigneeId = Guid.NewGuid(),
                 Assignee = new User { Name = "أحمد" },
-                Status = Core.Domain.Enums.TaskStatus.InProgress,
+                Status = Domain.Tasks.TaskStatus.InProgress,
                 PullRequestUrl = string.Empty
             };
 
