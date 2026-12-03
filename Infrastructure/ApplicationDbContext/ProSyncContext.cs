@@ -1,4 +1,5 @@
-﻿using Domain.Auditing;
+﻿using Application.Common.MultiTenancy;
+using Domain.Auditing;
 using Domain.Common;
 using Domain.Notifications;
 using Domain.Projects;
