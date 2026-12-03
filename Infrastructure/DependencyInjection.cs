@@ -1,4 +1,5 @@
 ﻿using Application.Common.Interfaces;
+using Application.Common.MultiTenancy;
 using Application.Features.Admin.ServiceContracts;
 using Application.Features.Authentication.ServiceContracts;
 using Application.Features.GitHub.ServiceContracts;
