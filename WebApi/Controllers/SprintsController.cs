@@ -4,12 +4,14 @@ using Core.Domain.Features.Projects.Commands.Create_Sprint;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace WebApi.Controllers
 {
     [ApiController]
     [Route("api/sprints")]
     [Authorize]
+    [EnableRateLimiting("api")]
     public class SprintsController : BaseApiController
     {
         private readonly IMediator _mediator;

@@ -2,12 +2,14 @@
 using Application.Features.Invitations.ServiceContracts;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using System.Security.Claims;
 
 namespace WebApi.Controllers
 {
     [ApiController]
     [Route("api/invitations")]
+    [EnableRateLimiting("api")]
     public class InvitationsController : BaseApiController
     {
         private readonly IInvitationService _invitationService;

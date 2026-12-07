@@ -9,9 +9,14 @@ using Infrastructure.SignalR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
+using OpenTelemetry.Metrics;
+using OpenTelemetry.Resources;
+using OpenTelemetry.Trace;
+using Serilog;
 using System.Reflection;
 using System.Text;
 using System.Text.Json.Serialization;
+using System.Threading.RateLimiting;
 using WebApi.Controllers;
 using WebApi.Filters;
 using WebApi.Middlewares;
@@ -23,8 +28,10 @@ builder.Services.AddInfrastructureServices(builder.Configuration);
 // ب) قلب المشروع (Services, AutoMapper, Validators) 👈 2. ضيفنا السطر المهم ده
 builder.Services.AddCoreServices(builder.Configuration);
 builder.Services.AddFluentValidationAutoValidation();
-
 builder.Services.AddEndpointsApiExplorer();
+
+
+// ) Swagger/OpenAPI
 builder.Services.AddSwaggerGen(options =>
 {
     options.SwaggerDoc("v1", new OpenApiInfo
@@ -33,6 +40,7 @@ builder.Services.AddSwaggerGen(options =>
         Version = "v1",
         Description = "Multi-tenant SaaS Project Management Platform"
     });
+
     // ربط ملف الـ XML Documentation
     var xmlFilename = $"{Assembly.GetExecutingAssembly().GetName().Name}.xml";
     var xmlPath = Path.Combine(AppContext.BaseDirectory, xmlFilename);
@@ -55,6 +63,8 @@ builder.Services.AddSwaggerGen(options =>
     options.UseInlineDefinitionsForEnums();
 });
 
+
+// ) Authentication & Authorization
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -78,33 +88,109 @@ builder.Services.AddAuthentication(options =>
         ClockSkew = TimeSpan.Zero   // مهم جداً، هشرحها تحت
     };
 });
-
 builder.Services.AddAuthorization();
 
+
+// ) Rate Limiting
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+
+    // 1) صارم: للـ Auth (لكل IP)
+    options.AddPolicy("auth", context =>
+        RateLimitPartition.GetFixedWindowLimiter(
+            partitionKey: context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+            factory: _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 5,
+                Window = TimeSpan.FromMinutes(1),
+                QueueLimit = 0
+            }));
+
+    // 2) عام: للـ API (لكل Tenant، أو IP لو مفيش)
+    options.AddPolicy("api", context =>
+    {
+        var key = Application.Common.MultiTenancy.TenantProviderAccessor.TenantId?.ToString()
+                  ?? context.Connection.RemoteIpAddress?.ToString()
+                  ?? "unknown";
+
+        return RateLimitPartition.GetSlidingWindowLimiter(key, _ => new SlidingWindowRateLimiterOptions
+        {
+            PermitLimit = 100,
+            Window = TimeSpan.FromMinutes(1),
+            SegmentsPerWindow = 6,
+            QueueLimit = 0
+        });
+    });
+
+    // 3) صارم جداً: للـ AI (لكل Tenant)
+    options.AddPolicy("ai", context =>
+    {
+        var key = Application.Common.MultiTenancy.TenantProviderAccessor.TenantId?.ToString() ?? "unknown";
+        return RateLimitPartition.GetFixedWindowLimiter(key, _ => new FixedWindowRateLimiterOptions
+        {
+            PermitLimit = 5,
+            Window = TimeSpan.FromMinutes(1),
+            QueueLimit = 0
+        });
+    });
+});
+
+
+// ) Redis Cache
 builder.Services.AddStackExchangeRedisCache(options =>
 {
     options.Configuration = "localhost:6379";
     options.InstanceName = "ProSync_";
 });
 
+// ) OpenTelemetry & Serilog
+
+builder.Host.UseSerilog((context, services, config) => config
+    .ReadFrom.Configuration(context.Configuration)
+    .Enrich.FromLogContext()
+    .Enrich.WithProperty("Application", "ProSync"));
+
+builder.Services.AddOpenTelemetry()
+    .ConfigureResource(r => r.AddService("ProSync"))
+    .WithTracing(t => t
+        .AddAspNetCoreInstrumentation()
+        .AddHttpClientInstrumentation()
+        .AddOtlpExporter())          // يبعت لـ Jaeger
+    .WithMetrics(m => m
+        .AddAspNetCoreInstrumentation()
+        .AddHttpClientInstrumentation()
+        .AddPrometheusExporter())  // يعرض /metrics
+    .WithTracing(t => t
+    .AddAspNetCoreInstrumentation()
+    .AddHttpClientInstrumentation()
+    .AddSqlClientInstrumentation()
+    .AddEntityFrameworkCoreInstrumentation()
+    .AddOtlpExporter());
 
 
+// ) Controllers & JSON Options
 builder.Services.AddControllers()
     .AddJsonOptions(options =>
     {
         options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
     });
- 
+
+
+// ) Health Checks
 builder.Services.AddHealthChecks()
     .AddSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")!, name: "sql-server")
     .AddRedis(builder.Configuration["Redis:ConnectionString"] ?? "localhost:6379", name: "redis");
 
-
+// ) Gemini AI Task Breakdown Service
 builder.Services.AddHttpClient<IAiTaskBreakdownService, GeminiTaskBreakdownService>();
+
 builder.Services.AddOpenApi();
-var app = builder.Build();
 
 // Configure the HTTP request pipeline.
+var app = builder.Build();
+
+//Serve static files from wwwroot
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -118,10 +204,13 @@ if (app.Environment.IsDevelopment())
 app.MapHub<KanbanHub>("/SignalR/kanban");
 app.MapHealthChecks("/health");
 app.UseExceptionHandlingMiddleware();
-
+app.MapPrometheusScrapingEndpoint();
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseTenantResolutionMiddleware();
+app.UseLogContextEnrichment();
+app.UseRateLimiter();
+app.UseSerilogRequestLogging();
 app.UseAuthorization();
 app.UseHangfireDashboard("/hangfire");
 RecurringJob.AddOrUpdate<ISlaEscalationService>(
