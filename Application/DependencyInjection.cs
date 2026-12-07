@@ -1,4 +1,5 @@
-﻿using Application.Features.Authentication.Mappers;
+﻿using Application.Common.Behaviours;
+using Application.Features.Authentication.Mappers;
 using Application.Features.Authentication.Validators;
 using Application.Features.Projects.Commands.CreateProject;
 using Core.ServiceContracts.Core.Application.Contracts.Services;
@@ -21,7 +22,14 @@ namespace Application
             services.AddAutoMapper(cfg => { }, typeof(AuthMappingProfile).Assembly);
             // في WebApi أو Infrastructure DI
              services.AddMediatR(cfg =>
-             cfg.RegisterServicesFromAssembly(typeof(CreateProjectCommand).Assembly));
+             {
+                 cfg.RegisterServicesFromAssembly(typeof(CreateProjectCommand).Assembly);
+
+                 cfg.AddOpenBehavior(typeof(UnhandledExceptionBehavior<,>));
+                 cfg.AddOpenBehavior(typeof(LoggingBehavior<,>));
+                 cfg.AddOpenBehavior(typeof(PerformanceBehavior<,>));
+             });
+
             return services;
         }
     }

@@ -2,6 +2,7 @@
 using Domain.Users;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 using System.Security.Claims;
 
 namespace WebApi.Controllers
@@ -9,6 +10,8 @@ namespace WebApi.Controllers
     [ApiController]
     [Route("api/admin/users")]
     [Authorize(Roles = "Owner,Admin")]
+    [EnableRateLimiting("auth")]
+
     public class AdminController : BaseApiController
     {
         private readonly IAdminUserService _adminUserService;

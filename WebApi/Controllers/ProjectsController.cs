@@ -8,6 +8,7 @@ using Application.Features.Projects.Queries.GetProjects;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace WebApi.Controllers
 {
@@ -17,6 +18,7 @@ namespace WebApi.Controllers
     [ApiController]
     [Route("api/projects")]
     [Authorize]
+    [EnableRateLimiting("api")]
     public class ProjectsController : BaseApiController   // فاكر الـ Base بتاعة GetCurrentUserId؟
     {
         private readonly IMediator _mediator;

@@ -3,11 +3,13 @@ using Application.Features.AiTasks.Commands.AiTasks.PreviewBreakdown;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 namespace WebApi.Controllers
 {
     [ApiController]
     [Route("api/ai-tasks")]
+    [EnableRateLimiting("ai")]
     public class AiTasksController : BaseApiController
     {
         private readonly IMediator _mediator;

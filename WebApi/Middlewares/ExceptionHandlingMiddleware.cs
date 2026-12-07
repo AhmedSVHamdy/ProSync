@@ -98,4 +98,5 @@ namespace WebApi.Middlewares
             return builder.UseMiddleware<TenantResolutionMiddleware>();
         }
     }
+
 }
