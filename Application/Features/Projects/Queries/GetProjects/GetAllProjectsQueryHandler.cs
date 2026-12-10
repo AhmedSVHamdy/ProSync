@@ -1,4 +1,5 @@
-﻿using Application.Features.Projects.Dto;
+﻿using Application.Common.Model;
+using Application.Features.Projects.Dto;
 using AutoMapper;
 using Domain.Projects;
 using MediatR;
@@ -8,7 +9,7 @@ using System.Text;
 
 namespace Application.Features.Projects.Queries.GetProjects
 {
-    public class GetAllProjectsQueryHandler : IRequestHandler<GetAllProjectsQuery, List<ProjectResponseDto>>
+    public class GetAllProjectsQueryHandler : IRequestHandler<GetAllProjectsQuery, PaginatedList<ProjectResponseDto>>
     {
         private readonly IProjectRepository _projectRepository;
         private readonly IMapper _mapper;   // هنا AutoMapper مناسبة، لأنها List كاملة بدون منطق إضافي
@@ -19,10 +20,22 @@ namespace Application.Features.Projects.Queries.GetProjects
             _mapper = mapper;
         }
 
-        public async Task<List<ProjectResponseDto>> Handle(GetAllProjectsQuery request, CancellationToken cancellationToken)
+        public async Task<PaginatedList<ProjectResponseDto>> Handle(
+            GetAllProjectsQuery request, CancellationToken cancellationToken)
         {
-            var projects = await _projectRepository.GetAllByTenantIdAsync(request.TenantId);
-            return _mapper.Map<List<ProjectResponseDto>>(projects);
+            var page = Math.Max(request.Page, 1);
+            var pageSize = Math.Clamp(request.PageSize, 1, 100);
+
+            var (projects, total) = await _projectRepository.GetPagedByTenantIdAsync(
+                request.TenantId, page, pageSize, cancellationToken);
+
+            return new PaginatedList<ProjectResponseDto>
+            {
+                Items = _mapper.Map<List<ProjectResponseDto>>(projects),
+                PageNumber = page,
+                PageSize = pageSize,
+                TotalCount = total
+            };
         }
     }
 }

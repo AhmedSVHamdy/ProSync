@@ -7,6 +7,7 @@ using Infrastructure;
 using Infrastructure.Services;
 using Infrastructure.SignalR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi;
 using OpenTelemetry.Metrics;
@@ -114,6 +115,8 @@ builder.Services.AddRateLimiter(options =>
                   ?? context.Connection.RemoteIpAddress?.ToString()
                   ?? "unknown";
 
+        var permit = builder.Configuration.GetValue<int?>("RateLimit:ApiPermitPerMinute") ?? 100;
+
         return RateLimitPartition.GetSlidingWindowLimiter(key, _ => new SlidingWindowRateLimiterOptions
         {
             PermitLimit = 100,
@@ -140,7 +143,7 @@ builder.Services.AddRateLimiter(options =>
 // ) Redis Cache
 builder.Services.AddStackExchangeRedisCache(options =>
 {
-    options.Configuration = "localhost:6379";
+    options.Configuration = builder.Configuration["Redis:ConnectionString"] ?? "localhost:6379";
     options.InstanceName = "ProSync_";
 });
 
@@ -156,17 +159,14 @@ builder.Services.AddOpenTelemetry()
     .WithTracing(t => t
         .AddAspNetCoreInstrumentation()
         .AddHttpClientInstrumentation()
+        .AddSqlClientInstrumentation()
+        .AddEntityFrameworkCoreInstrumentation()
         .AddOtlpExporter())          // يبعت لـ Jaeger
     .WithMetrics(m => m
         .AddAspNetCoreInstrumentation()
         .AddHttpClientInstrumentation()
-        .AddPrometheusExporter())  // يعرض /metrics
-    .WithTracing(t => t
-    .AddAspNetCoreInstrumentation()
-    .AddHttpClientInstrumentation()
-    .AddSqlClientInstrumentation()
-    .AddEntityFrameworkCoreInstrumentation()
-    .AddOtlpExporter());
+        .AddPrometheusExporter()); // يعرض /metrics
+    
 
 
 // ) Controllers & JSON Options
@@ -190,6 +190,12 @@ builder.Services.AddOpenApi();
 // Configure the HTTP request pipeline.
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<Infrastructure.ApplicationDbContext.ProSyncContext>();
+    await db.Database.MigrateAsync();
+}
+
 //Serve static files from wwwroot
 if (app.Environment.IsDevelopment())
 {
@@ -200,23 +206,23 @@ if (app.Environment.IsDevelopment())
         options.DocumentTitle = "ProSync API Docs";
     });
 }
-
-app.MapHub<KanbanHub>("/SignalR/kanban");
-app.MapHealthChecks("/health");
+app.UseRequestLogging();
 app.UseExceptionHandlingMiddleware();
-app.MapPrometheusScrapingEndpoint();
 app.UseHttpsRedirection();
+//app.UseSerilogRequestLogging();
 app.UseAuthentication();
 app.UseTenantResolutionMiddleware();
 app.UseLogContextEnrichment();
 app.UseRateLimiter();
-app.UseSerilogRequestLogging();
 app.UseAuthorization();
+app.MapPrometheusScrapingEndpoint();
+app.MapHub<KanbanHub>("/SignalR/kanban");
+app.MapHealthChecks("/health");
 app.UseHangfireDashboard("/hangfire");
+app.MapControllers();
 RecurringJob.AddOrUpdate<ISlaEscalationService>(
     "sla-escalation-check",
     service => service.CheckForOverdueCriticalTasksAsync(),
     "0 */2 * * *");   // كل ساعتين
-app.MapControllers();
 app.Run();
         

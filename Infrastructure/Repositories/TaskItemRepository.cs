@@ -1,4 +1,5 @@
-﻿using Domain.Tasks;
+﻿using Domain.Sprints;
+using Domain.Tasks;
 using Infrastructure.ApplicationDbContext;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -18,14 +19,7 @@ namespace Infrastructure.Repositories
                 .FirstOrDefaultAsync(t => t.Id == id);
         }
 
-        public async Task<List<TaskItem>> GetByProjectIdWithAssigneeAsync(Guid projectId)
-        {
-            return await _dbSet
-                .Include(t => t.Assignee)
-                .AsNoTracking()
-                .Where(t => t.ProjectId == projectId)
-                .ToListAsync();
-        }
+       
 
         public async Task<List<TaskItem>> GetBySprintIdAsync(Guid sprintId)
         {
@@ -54,5 +48,14 @@ namespace Infrastructure.Repositories
                 .IgnoreQueryFilters()   // ← فاكر ليه؟ نفس السبب بالظبط — الـ Webhook مش HTTP Request عادي فيه JWT، فمفيش Tenant Context
                 .FirstOrDefaultAsync(t => t.PullRequestUrl == pullRequestUrl);
         }
+
+        public Task<(List<TaskItem> Items, int TotalCount)> GetByProjectIdWithAssigneeAsync(
+     Guid projectId, int page, int pageSize, CancellationToken ct = default)
+     => _context.TaskItems
+         .Include(t => t.Assignee)
+         .AsNoTracking()
+         .Where(t => t.ProjectId == projectId)
+         .OrderBy(t => t.Id)
+         .ToPagedAsync(page, pageSize, ct);
     }
 }

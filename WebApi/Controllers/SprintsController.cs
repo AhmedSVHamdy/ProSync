@@ -51,9 +51,15 @@ namespace WebApi.Controllers
         /// <param name="projectId">The project identifier.</param>
         /// <returns>Returns a list of sprints for the project.</returns>
         [HttpGet("project/{projectId}")]
-        public async Task<IActionResult> GetByProject(Guid projectId)
+        public async Task<IActionResult> GetByProject(
+           Guid projectId, [FromQuery] int page = 1, [FromQuery] int pageSize = 20)
         {
-            var result = await _mediator.Send(new GetSprintsByProjectQuery { ProjectId = projectId });
+            var result = await _mediator.Send(new GetSprintsByProjectQuery
+            {
+                ProjectId = projectId,
+                Page = page,
+                PageSize = pageSize
+            });
             return Ok(result);
         }
     }
