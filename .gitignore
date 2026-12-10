@@ -364,3 +364,4 @@ FodyWeavers.xsd
 
 /*.txt
 !LICENSE.txt
+.env
