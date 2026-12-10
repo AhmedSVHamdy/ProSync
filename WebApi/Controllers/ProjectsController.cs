@@ -18,7 +18,7 @@ namespace WebApi.Controllers
     [ApiController]
     [Route("api/projects")]
     [Authorize]
-    [EnableRateLimiting("api")]
+   // [EnableRateLimiting("api")]
     public class ProjectsController : BaseApiController   // فاكر الـ Base بتاعة GetCurrentUserId؟
     {
         private readonly IMediator _mediator;
@@ -82,9 +82,14 @@ namespace WebApi.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAll([FromQuery] int page = 1, [FromQuery] int pageSize = 20)
         {
-            var result = await _mediator.Send(new GetAllProjectsQuery { TenantId = GetCurrentTenantId() });
+            var result = await _mediator.Send(new GetAllProjectsQuery
+            {
+                TenantId = GetCurrentTenantId(),
+                Page = page,
+                PageSize = pageSize
+            });
             return Ok(result);
         }
     }

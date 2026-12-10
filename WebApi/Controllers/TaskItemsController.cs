@@ -1,4 +1,5 @@
-﻿using Application.Features.Tasks.Commands.BreakdownProjectTasks;
+﻿using Application.Features.Sprints.Queries.GetSprints;
+using Application.Features.Tasks.Commands.BreakdownProjectTasks;
 using Application.Features.Tasks.Commands.CreateTaskItem;
 using Application.Features.Tasks.Commands.ReassignTask;
 using Application.Features.Tasks.Commands.UpdateTaskStatus;
@@ -77,11 +78,17 @@ namespace WebApi.Controllers
         /// <param name="projectId">The project identifier.</param>
         /// <returns>Returns a list of task items belonging to the project.</returns>
         [HttpGet("project/{projectId}")]
-        public async Task<IActionResult> GetByProject(Guid projectId)
+        public async Task<IActionResult> GetByProject(
+            Guid projectId, [FromQuery] int page = 1, [FromQuery] int pageSize = 20)
         {
-            var result = await _mediator.Send(new GetTasksByProjectQuery { ProjectId = projectId });
+            var result = await _mediator.Send(new GetTasksByProjectQuery
+            { 
+                ProjectId = projectId,
+                Page = page,
+                PageSize = pageSize });
             return Ok(result);
         }
+       
 
         /// <summary>
         /// Breaks down project work into task items according to the provided breakdown command.

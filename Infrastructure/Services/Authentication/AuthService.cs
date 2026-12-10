@@ -151,10 +151,14 @@ namespace Infrastructure.Services.Authentication
         public async Task<AuthResponseDto> RefreshTokenAsync(RefreshTokenRequestDto dto)
         {
             var userId = await _tokenIssuerService.ValidateAndGetUserIdFromExpiredTokenAsync(dto.AccessToken)
+
                 ?? throw new UnauthorizedAccessException("التوكن غير صالح.");
 
             var user = await _userRepository.GetByIdAsync(userId)
                 ?? throw new UnauthorizedAccessException("المستخدم غير موجود.");
+
+            if (!user.IsActive)
+                throw new UnauthorizedAccessException("هذا الحساب غير نشط.");
 
             var storedTokens = await _refreshTokenRepository.GetActiveTokensByUserIdAsync(userId);
 

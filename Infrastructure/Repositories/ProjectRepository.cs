@@ -11,12 +11,13 @@ namespace Infrastructure.Repositories
     {
         public ProjectRepository(ProSyncContext context) : base(context) { }
 
-        public async Task<List<Project>> GetAllByTenantIdAsync(Guid tenantId)
-        {
-            return await _dbSet
-                .AsNoTracking()
-                .Where(p => p.TenantId == tenantId)
-                .ToListAsync();
-        }
+      
+      
+        public Task<(List<Project> Items, int TotalCount)> GetPagedByTenantIdAsync(
+    Guid tenantId, int page, int pageSize, CancellationToken ct = default)
+    => _context.Projects.AsNoTracking()
+        .Where(p => p.TenantId == tenantId)
+        .OrderBy(p => p.Id)
+        .ToPagedAsync(page, pageSize, ct);
     }
 }

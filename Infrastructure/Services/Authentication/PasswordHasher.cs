@@ -17,6 +17,9 @@ namespace Infrastructure.Services.Authentication
 
         public bool Verify(string plainPassword, string hashedPassword)
         {
+            if (string.IsNullOrEmpty(hashedPassword))
+                return false;
+
             return BCrypt.Net.BCrypt.Verify(plainPassword, hashedPassword);
         }
     }

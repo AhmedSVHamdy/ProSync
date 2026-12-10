@@ -8,7 +8,7 @@ namespace WebApi.Controllers
 {
     [ApiController]
     [Route("api/subscription")]
-    [Authorize]
+    [Authorize] 
     public class SubscriptionsController : BaseApiController
     {
         private readonly IMediator _mediator;
