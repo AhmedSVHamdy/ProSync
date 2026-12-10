@@ -1,4 +1,5 @@
-﻿using Domain.Sprints;
+﻿using Domain.Projects;
+using Domain.Sprints;
 using Infrastructure.ApplicationDbContext;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -11,12 +12,12 @@ namespace Infrastructure.Repositories
     {
         public SprintRepository(ProSyncContext context) : base(context) { }
 
-        public async Task<List<Sprint>> GetByProjectIdAsync(Guid projectId)
-        {
-            return await _dbSet
-                .AsNoTracking()
-                .Where(s => s.ProjectId == projectId)
-                .ToListAsync();
-        }
+       
+        public Task<(List<Sprint> Items, int TotalCount)> GetPagedByProjectIdAsync(
+     Guid projectId, int page, int pageSize, CancellationToken ct = default)
+    => _context.Sprints.AsNoTracking()
+        .Where(s => s.ProjectId == projectId)
+        .OrderBy(s => s.Id)
+        .ToPagedAsync(page, pageSize, ct);
     }
 }

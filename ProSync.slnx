@@ -1,10 +1,25 @@
 <Solution>
-  <Project Path="Application/Application.csproj" />
-  <Project Path="docker-compose.dcproj">
-    <Build />
-  </Project>
-  <Project Path="Domain/Domain.csproj" Id="a0d3014e-20ba-4f5b-b991-695b872bd51e" />
-  <Project Path="Infrastructure/Infrastructure.csproj" />
-  <Project Path="UnitTest/UnitTest.csproj" />
-  <Project Path="WebApi/WebApi.csproj" />
+  <Folder Name="/Solution Items/">
+    <File Path=".env" />
+    <File Path=".gitignore" />
+    <File Path="docker-compose.override.yml" />
+    <File Path="loadtests/load.js" />
+    <File Path="loadtests/smoke.js" />
+    <File Path="loadtests/spike.js" />
+    <File Path="loadtests/stress.js" />
+    <File Path="observability/prometheus.yml" />
+    <File Path="README.md" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="Application/Application.csproj" />
+    <Project Path="docker-compose.dcproj">
+      <Build />
+    </Project>
+    <Project Path="Domain/Domain.csproj" Id="a0d3014e-20ba-4f5b-b991-695b872bd51e" />
+    <Project Path="Infrastructure/Infrastructure.csproj" />
+    <Project Path="WebApi/WebApi.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="UnitTest/UnitTest.csproj" />
+  </Folder>
 </Solution>

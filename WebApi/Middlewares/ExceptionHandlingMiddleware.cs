@@ -29,7 +29,7 @@ namespace WebApi.Middlewares
             }
             catch (Exception ex)
             {
-                _logger.LogError(ex, "حدث خطأ غير متوقع أثناء معالجة الطلب: {Message}", ex.Message);
+               // _logger.LogError(ex, "حدث خطأ غير متوقع أثناء معالجة الطلب: {Message}", ex.Message);
 
                 var statusCode = ex switch
                 {
@@ -39,6 +39,8 @@ namespace WebApi.Middlewares
                     ArgumentException => (int)HttpStatusCode.BadRequest,
                     _ => (int)HttpStatusCode.InternalServerError
                 };
+                var level = statusCode >= 500 ? LogLevel.Error : LogLevel.Warning;
+                _logger.Log(level, ex, "فشل الطلب بكود {StatusCode}: {ErrorMessage}", statusCode, ex.Message);
 
                 httpContext.Response.StatusCode = statusCode;
                 httpContext.Response.ContentType = "application/json";
